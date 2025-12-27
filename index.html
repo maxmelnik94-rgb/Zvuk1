@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЗВУК 1</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #667eea;
+            --primary-dark: #5a67d8;
+            --secondary: #764ba2;
+            --success: #34c759;
+            --danger: #ff3b30;
+            --bg: #ffffff;
+            --bg-secondary: #f5f5f7;
+            --text: #1d1d1f;
+            --text-secondary: #8e8e93;
+            --border: #e5e5e7;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            padding-bottom: 80px;
+        }
+        
+        /* Шапка Telegram */
+        .tg-header {
+            background: var(--bg);
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 24px;
+            color: var(--primary);
+        }
+        
+        .logo h1 {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--text);
+            margin: 0;
+        }
+        
+        .logo .number {
+            color: var(--primary);
+            margin-left: 2px;
+        }
+        
+        /* Баннер */
+        .banner {
+            height: 200px;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://i.postimg.cc/c4XqyncP/баннер.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+        
+        .banner-content h2 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .banner-content p {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 16px;
+        }
+        
+        /* Категории */
+        .categories {
+            padding: 0 16px;
+            margin-bottom: 20px;
+        }
+        
+        .categories h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        
+        .category-card {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 16px 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+        
+        .category-card:active {
+            transform: scale(0.98);
+            background: var(--border);
+        }
+        
+        .category-card.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .category-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        
+        .category-name {
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        /* Быстрые фильтры */
+        .quick-filters {
+            padding: 0 16px;
+            margin-bottom: 20px;
+        }
+        
+        .filter-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .filter-chip {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .filter-chip.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        /* Поиск */
+        .search-box {
+            margin: 0 16px 20px;
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 14px 16px 14px 44px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 16px;
+            background: var(--bg-secondary);
+            outline: none;
+        }
+        
+        .search-box i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+        
+        /* Товары */
+        .products {
+            padding: 0 16px;
+        }
+        
+        .products-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        
+        .products-header h3 {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .sort-btn {
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .product-card {
+            background: var(--bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            position: relative;
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: var(--success);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            z-index: 1;
+        }
+        
+        .product-badge.new {
+            background: var(--primary);
+        }
+        
+        .product-badge.used {
+            background: var(--text-secondary);
+        }
+        
+        .product-image {
+            height: 120px;
+            background: var(--bg-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: var(--text-secondary);
+        }
+        
+        .product-info {
+            padding: 12px;
+        }
+        
+        .product-brand {
+            font-size: 11px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+        
+        .product-name {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            height: 36px;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+        
+        .product-part {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .product-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 12px;
+        }
+        
+        .add-to-cart {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+        
+        .add-to-cart:active {
+            background: var(--primary-dark);
+            transform: scale(0.98);
+        }
+        
+        .add-to-cart.in-cart {
+            background: var(--success);
+        }
+        
+        /* Нижняя панель */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--bg);
+            border-top: 1px solid var(--border);
+            display: flex;
+            padding: 12px;
+            gap: 8px;
+            z-index: 100;
+        }
+        
+        .nav-btn {
+            flex: 1;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+        
+        .nav-btn.active {
+            color: var(--primary);
+            background: rgba(102, 126, 234, 0.1);
+        }
+        
+        .nav-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .nav-btn i {
+            font-size: 20px;
+        }
+        
+        .nav-btn span {
+            font-size: 12px;
+        }
+        
+        .cart-badge {
+            position: absolute;
+            top: 0;
+            right: 20%;
+            background: var(--danger);
+            color: white;
+            font-size: 10px;
+            min-width: 18px;
+            height: 18px;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Корзина */
+        .cart-panel {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--bg);
+            z-index: 200;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .cart-panel.show {
+            transform: translateY(0);
+        }
+        
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .cart-header h3 {
+            font-size: 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: 4px;
+        }
+        
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+        }
+        
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            margin-bottom: 8px;
+        }
+        
+        .cart-item-image {
+            width: 60px;
+            height: 60px;
+            background: var(--border);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--text-secondary);
+            flex-shrink: 0;
+        }
+        
+        .cart-item-info {
+            flex: 1;
+        }
+        
+        .cart-item-name {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        
+        .cart-item-part {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+        
+        .cart-item-price {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 8px;
+        }
+        
+        .quantity-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 2px solid var(--primary);
+            background: var(--bg);
+            color: var(--primary);
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .remove-btn {
+            color: var(--danger);
+            cursor: pointer;
+            padding: 4px;
+        }
+        
+        .cart-footer {
+            padding: 16px;
+            border-top: 1px solid var(--border);
+            background: var(--bg);
+        }
+        
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        
+        .checkout-btn {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .checkout-btn:active {
+            background: var(--primary-dark);
+        }
+        
+        .empty-cart {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+        }
+        
+        .empty-cart i {
+            font-size: 48px;
+            margin-bottom: 16px;
+            color: var(--border);
+        }
+        
+        /* Уведомление */
+        .notification {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.9);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 12px;
+            z-index: 1000;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            animation: slideIn 0.3s, fadeOut 0.3s 2s forwards;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(-50%) translateY(-20px); opacity: 0; }
+            to { transform: translateX(-50%) translateY(0); opacity: 1; }
+        }
+        
+        @keyframes fadeOut {
+            to { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка -->
+    <div class="tg-header">
+        <div class="logo">
+            <i class="fas fa-headphones"></i>
+            <h1>ЗВУК<span class="number">1</span></h1>
+        </div>
+    </div>
+    
+    <!-- Баннер -->
+    <div class="banner">
+        <div class="banner-content">
+            <h2>Потеряли наушник?</h2>
+            <p>Не покупайте новые! Восстановите комплект</p>
+        </div>
+    </div>
+    
+    <!-- Категории -->
+    <div class="categories">
+        <h3><i class="fas fa-th-large"></i> Категории</h3>
+        <div class="categories-grid" id="categories">
+            <!-- Категории загружаются через JS -->
+        </div>
+    </div>
+    
+    <!-- Быстрые фильтры -->
+    <div class="quick-filters">
+        <div class="filter-chips" id="filter-chips">
+            <!-- Фильтры загружаются через JS -->
+        </div>
+    </div>
+    
+    <!-- Поиск -->
+    <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="search" placeholder="Поиск по модели...">
+    </div>
+    
+    <!-- Товары -->
+    <div class="products">
+        <div class="products-header">
+            <h3>Популярные товары</h3>
+            <button class="sort-btn" id="sort-btn">
+                <i class="fas fa-sort"></i> Сортировка
+            </button>
+        </div>
+        <div class="products-grid" id="products-grid">
+            <!-- Товары загружаются через JS -->
+        </div>
+    </div>
+    
+    <!-- Корзина -->
+    <div class="cart-panel" id="cart-panel">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-cart"></i> Корзина</h3>
+            <button class="close-btn" id="close-cart">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Товары в корзине -->
+        </div>
+        <div class="cart-footer" id="cart-footer">
+            <div class="cart-total">
+                <span>Итого:</span>
+                <span id="cart-total-price">0 ₽</span>
+            </div>
+            <button class="checkout-btn" id="checkout-btn">
+                <i class="fas fa-credit-card"></i> Оформить заказ
+            </button>
+        </div>
+    </div>
+    
+    <!-- Нижняя навигация -->
+    <div class="bottom-nav">
+        <button class="nav-btn active" data-page="catalog">
+            <i class="fas fa-store"></i>
+            <span>Каталог</span>
+        </button>
+        <button class="nav-btn" data-page="filters">
+            <i class="fas fa-filter"></i>
+            <span>Фильтры</span>
+        </button>
+        <button class="nav-btn" data-page="cart" id="cart-btn">
+            <i class="fas fa-shopping-cart"></i>
+            <span>Корзина</span>
+            <span class="cart-badge" id="cart-badge" style="display: none;">0</span>
+        </button>
+        <button class="nav-btn" data-page="profile">
+            <i class="fas fa-user"></i>
+            <span>Профиль</span>
+        </button>
+    </div>
+    
+    <!-- Уведомление -->
+    <div class="notification" id="notification"></div>
+
+    <script>
+        // Telegram Web App
+        const tg = window.Telegram?.WebApp;
+        
+        if (tg) {
+            tg.expand();
+            tg.enableClosingConfirmation();
+            tg.MainButton.setText('Оформить заказ');
+            tg.MainButton.onClick(checkout);
+        }
+        
+        // Данные
+        const categories = [
+            { id: 'all', name: 'Все', icon: 'fas fa-th-large' },
+            { id: 'right', name: 'Правый', icon: 'fas fa-earbuds' },
+            { id: 'left', name: 'Левый', icon: 'fas fa-earbuds fa-flip-horizontal' },
+            { id: 'case', name: 'Кейс', icon: 'fas fa-box' },
+            { id: 'kit', name: 'Комплект', icon: 'fas fa-boxes' },
+            { id: 'cushion', name: 'Амбушюры', icon: 'fas fa-circle' }
+        ];
+        
+        const filters = [
+            { id: 'all', name: 'Все' },
+            { id: 'new', name: 'НОВЫЙ' },
+            { id: 'used', name: 'Б/У' },
+            { id: 'in-stock', name: 'В наличии' }
+        ];
+        
+        const products = [
+            {
+                id: 1,
+                name: 'realme Buds Air 5 Pro',
+                brand: 'realme',
+                model: 'BUDS AIR 5 PRO',
+                category: 'right',
+                part: 'Правый наушник',
+                price: 3490,
+                condition: 'new',
+                stock: true,
+                rating: 4.8
+            },
+            {
+                id: 2,
+                name: 'realme Buds Air 5 Pro',
+                brand: 'realme',
+                model: 'BUDS AIR 5 PRO',
+                category: 'left',
+                part: 'Левый наушник',
+                price: 3490,
+                condition: 'new',
+                stock: true,
+                rating: 4.7
+            },
+            {
+                id: 3,
+                name: 'realme Buds Air 5 Pro',
+                brand: 'realme',
+                model: 'BUDS AIR 5 PRO',
+                category: 'case',
+                part: 'Кейс для зарядки',
+                price: 2490,
+                condition: 'used',
+                stock: true,
+                rating: 4.5
+            },
+            {
+                id: 4,
+                name: 'Samsung Galaxy Buds2 Pro',
+                brand: 'samsung',
+                model: 'GALAXY BUDS2 PRO',
+                category: 'right',
+                part: 'Правый наушник',
+                price: 4290,
+                condition: 'new',
+                stock: true,
+                rating: 4.9
+            },
+            {
+                id: 5,
+                name: 'Apple AirPods Pro 2',
+                brand: 'apple',
+                model: 'AIRPODS PRO 2',
+                category: 'left',
+                part: 'Левый наушник',
+                price: 5290,
+                condition: 'new',
+                stock: false,
+                rating: 4.8
+            },
+            {
+                id: 6,
+                name: 'Soundcore Liberty 4',
+                brand: 'soundcore',
+                model: 'LIBERTY 4',
+                category: 'case',
+                part: 'Кейс для зарядки',
+                price: 1990,
+                condition: 'used',
+                stock: true,
+                rating: 4.6
+            }
+        ];
+        
+        let cart = [];
+        let currentCategory = 'all';
+        let currentFilter = 'all';
+        
+        // Инициализация
+        function init() {
+            renderCategories();
+            renderFilters();
+            renderProducts();
+            updateCart();
+            setupEventListeners();
+            
+            if (tg) {
+                updateTelegramButton();
+            }
+        }
+        
+        // Рендер категорий
+        function renderCategories() {
+            const container = document.getElementById('categories');
+            container.innerHTML = categories.map(cat => `
+                <div class="category-card ${currentCategory === cat.id ? 'active' : ''}" 
+                     data-category="${cat.id}">
+                    <div class="category-icon">
+                        <i class="${cat.icon}"></i>
+                    </div>
+                    <div class="category-name">${cat.name}</div>
+                </div>
+            `).join('');
+        }
+        
+        // Рендер фильтров
+        function renderFilters() {
+            const container = document.getElementById('filter-chips');
+            container.innerHTML = filters.map(filter => `
+                <div class="filter-chip ${currentFilter === filter.id ? 'active' : ''}" 
+                     data-filter="${filter.id}">
+                    ${filter.name}
+                </div>
+            `).join('');
+        }
+        
+        // Рендер товаров
+        function renderProducts() {
+            const container = document.getElementById('products-grid');
+            
+            const filteredProducts = products.filter(p => {
+                if (currentCategory !== 'all' && p.category !== currentCategory) return false;
+                if (currentFilter === 'new' && p.condition !== 'new') return false;
+                if (currentFilter === 'used' && p.condition !== 'used') return false;
+                if (currentFilter === 'in-stock' && !p.stock) return false;
+                return true;
+            });
+            
+            if (filteredProducts.length === 0) {
+                container.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; padding: 40px 20px; color: var(--text-secondary);">
+                        <i class="fas fa-search" style="font-size: 48px; margin-bottom: 16px;"></i>
+                        <h3>Товары не найдены</h3>
+                        <p>Попробуйте изменить фильтры</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = filteredProducts.map(p => {
+                const inCart = cart.find(item => item.id === p.id);
+                return `
+                    <div class="product-card">
+                        <div class="product-badge ${p.condition}">
+                            ${p.condition === 'new' ? 'НОВЫЙ' : 'Б/У'}
+                        </div>
+                        <div class="product-image">
+                            ${getProductIcon(p)}
+                        </div>
+                        <div class="product-info">
+                            <div class="product-brand">${p.brand}</div>
+                            <div class="product-name">${p.name}</div>
+                            <div class="product-part">
+                                <i class="fas fa-${p.category === 'right' ? 'earbuds' : p.category === 'left' ? 'earbuds fa-flip-horizontal' : 'box'}"></i>
+                                ${p.part}
+                            </div>
+                            <div class="product-price">${formatPrice(p.price)} ₽</div>
+                            <button class="add-to-cart ${inCart ? 'in-cart' : ''}" 
+                                    onclick="addToCart(${p.id})"
+                                    ${!p.stock ? 'disabled style="opacity:0.5"' : ''}>
+                                <i class="fas fa-${inCart ? 'check' : 'cart-plus'}"></i>
+                                ${inCart ? 'В корзине' : (p.stock ? 'В корзину' : 'Нет в наличии')}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        // Получить иконку товара
+        function getProductIcon(product) {
+            const icons = {
+                'right': 'fas fa-earbuds',
+                'left': 'fas fa-earbuds fa-flip-horizontal',
+                'case': 'fas fa-box',
+                'kit': 'fas fa-boxes',
+                'cushion': 'fas fa-circle'
+            };
+            return `<i class="${icons[product.category] || 'fas fa-headphones'}"></i>`;
+        }
+        
+        // Добавить в корзину
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product || !product.stock) return;
+            
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.quantity++;
+            } else {
+                cart.push({
+                    ...product,
+                    quantity: 1
+                });
+            }
+            
+            updateCart();
+            showNotification(`${product.name} добавлен в корзину`);
+        }
+        
+        // Обновить корзину
+        function updateCart() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            // Обновить бейдж
+            const badge = document.getElementById('cart-badge');
+            if (totalItems > 0) {
+                badge.textContent = totalItems;
+                badge.style.display = 'flex';
+            } else {
+                badge.style.display = 'none';
+            }
+            
+            // Обновить корзину
+            renderCart();
+            
+            // Обновить кнопку Telegram
+            if (tg) {
+                updateTelegramButton();
+            }
+        }
+        
+        // Рендер корзины
+        function renderCart() {
+            const container = document.getElementById('cart-items');
+            const footer = document.getElementById('cart-footer');
+            const totalPrice = document.getElementById('cart-total-price');
+            
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h3>Корзина пуста</h3>
+                        <p>Добавьте товары из каталога</p>
+                    </div>
+                `;
+                footer.style.display = 'none';
+                totalPrice.textContent = '0 ₽';
+                return;
+            }
+            
+            footer.style.display = 'block';
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            totalPrice.textContent = `${formatPrice(total)} ₽`;
+            
+            container.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <div class="cart-item-image">
+                        ${getProductIcon(item)}
+                    </div>
+                    <div class="cart-item-info">
+                        <div class="cart-item-name">${item.name}</div>
+                        <div class="cart-item-part">${item.part}</div>
+                        <div class="cart-item-price">${formatPrice(item.price)} ₽</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="updateQuantity(${item.id}, -1)">-</button>
+                            <span style="font-weight: bold;">${item.quantity}</span>
+                            <button class="quantity-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                            <button class="remove-btn" onclick="removeFromCart(${item.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Изменить количество
+        function updateQuantity(productId, delta) {
+            const item = cart.find(i => i.id === productId);
+            if (item) {
+                item.quantity += delta;
+                if (item.quantity < 1) {
+                    removeFromCart(productId);
+                } else {
+                    updateCart();
+                }
+            }
+        }
+        
+        // Удалить из корзины
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCart();
+            showNotification('Товар удален из корзины');
+        }
+        
+        // Оформить заказ
+        function checkout() {
+            if (cart.length === 0) {
+                showNotification('Корзина пуста!');
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const order = {
+                items: cart,
+                total: total,
+                date: new Date().toISOString()
+            };
+            
+            if (tg) {
+                tg.sendData(JSON.stringify(order));
+            } else {
+                alert(`Заказ оформлен!\nСумма: ${formatPrice(total)} ₽\n\nСпасибо за покупку!`);
+                cart = [];
+                updateCart();
+                closeCart();
+            }
+        }
+        
+        // Открыть/закрыть корзину
+        function openCart() {
+            document.getElementById('cart-panel').classList.add('show');
+        }
+        
+        function closeCart() {
+            document.getElementById('cart-panel').classList.remove('show');
+        }
+        
+        // Обновить кнопку Telegram
+        function updateTelegramButton() {
+            if (cart.length > 0) {
+                tg.MainButton.show();
+                tg.MainButton.setText(`Оформить (${formatPrice(cart.reduce((sum, item) => sum + (item.price * item.quantity), 0))} ₽)`);
+            } else {
+                tg.MainButton.hide();
+            }
+        }
+        
+        // Показать уведомление
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.style.display = 'block';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 2000);
+        }
+        
+        // Форматирование цены
+        function formatPrice(price) {
+            return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+        }
+        
+        // Настройка обработчиков событий
+        function setupEventListeners() {
+            // Категории
+            document.querySelectorAll('.category-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    currentCategory = this.dataset.category;
+                    renderCategories();
+                    renderProducts();
+                });
+            });
+            
+            // Фильтры
+            document.querySelectorAll('.filter-chip').forEach(chip => {
+                chip.addEventListener('click', function() {
+                    currentFilter = this.dataset.filter;
+                    renderFilters();
+                    renderProducts();
+                });
+            });
+            
+            // Поиск
+            document.getElementById('search').addEventListener('input', function(e) {
+                // Реализация поиска
+                console.log('Поиск:', e.target.value);
+            });
+            
+            // Сортировка
+            document.getElementById('sort-btn').addEventListener('click', function() {
+                // Модальное окно сортировки
+                alert('Выберите тип сортировки');
+            });
+            
+            // Корзина
+            document.getElementById('cart-btn').addEventListener('click', openCart);
+            document.getElementById('close-cart').addEventListener('click', closeCart);
+            
+            // Нижняя навигация
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const page = this.dataset.page;
+                    // Переключение между страницами
+                    console.log('Переключение на:', page);
+                });
+            });
+            
+            // Оформление заказа
+            document.getElementById('checkout-btn').addEventListener('click', checkout);
+        }
+        
+        // Запуск приложения
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
